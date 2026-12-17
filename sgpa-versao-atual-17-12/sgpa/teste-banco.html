@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Teste com banco de dados: 30 dias e 20 pessoas · SGPA</title>
+    <link rel="stylesheet" href="css/0-fontes.css" />
+    <link rel="stylesheet" href="css/1-cores-e-base.css" />
+    <link rel="stylesheet" href="teste/relatorio.css" />
+  </head>
+  <body>
+    <main class="rel">
+      <a class="volta" href="index.html">← Voltar para o sistema</a> <span class="mute">·</span>
+      <a class="volta" href="teste.html">Teste anterior, sem banco (15 dias)</a>
+      <header class="topo">
+        <p class="selo">Teste com banco de dados · Supabase grátis simulado</p>
+        <h1>30 dias, 20 pessoas, 6 horas por dia, gravando no banco</h1>
+        <p class="lead" id="lead"></p>
+      </header>
+
+      <section class="tiles t6" id="tiles" aria-label="Resumo"></section>
+
+      <section class="card" id="tres">
+        <h2>Os 3 testes lado a lado</h2>
+        <p class="mute">Primeiros 17 dias de cada teste (o terceiro foi interrompido no dia 18). Mesmo banco, mesmas 20 pessoas.</p>
+        <div class="tab"><table><thead><tr><th></th><th>Teste 1</th><th>Teste 2</th><th>Teste 3 (agora)</th></tr></thead><tbody><tr><td>Ações das 20 pessoas</td><td>7.915</td><td>8.302</td><td><b>8.154</b></td></tr><tr><td>Tempo para gravar, 95% das vezes (média dos dias)</td><td>192 ms</td><td>59 ms</td><td><b>66 ms</b></td></tr><tr><td>Pior gravação</td><td>3,1 s</td><td>0,41 s</td><td><b>0,32 s</b></td></tr><tr><td>Dados perdidos</td><td>5</td><td>1 (trava de decisão dupla)</td><td><b>0</b></td></tr><tr><td>Erros do sistema</td><td>0</td><td>0</td><td><b>0</b></td></tr><tr><td>Pior travada no dia filmado</td><td>3,6 s</td><td>0,83 s</td><td><b>0,45 s</b></td></tr></tbody></table></div>
+        <h3 style="margin:18px 0 6px">Tempo para gravar no banco, dia a dia (95% das vezes)</h3>
+        <svg viewBox="0 0 760 260" width="100%" style="max-width:760px;font:12px IBM Plex Sans,sans-serif" role="img" aria-label="Tempo para gravar (95% das vezes) por dia, nos 3 testes"><line x1="50" x2="690" y1="230" y2="230" stroke="#ddd"/><text x="44" y="234" text-anchor="end" fill="#666">0 ms</text><line x1="50" x2="690" y1="165.29411764705884" y2="165.29411764705884" stroke="#ddd" stroke-dasharray="4 4" stroke="#888"/><text x="44" y="169.29411764705884" text-anchor="end" fill="#666">100 ms</text><line x1="50" x2="690" y1="100.58823529411765" y2="100.58823529411765" stroke="#ddd"/><text x="44" y="104.58823529411765" text-anchor="end" fill="#666">200 ms</text><line x1="50" x2="690" y1="35.882352941176464" y2="35.882352941176464" stroke="#ddd"/><text x="44" y="39.882352941176464" text-anchor="end" fill="#666">300 ms</text><text x="50" y="250" text-anchor="middle" fill="#666">dia 1</text><text x="210" y="250" text-anchor="middle" fill="#666">dia 5</text><text x="370" y="250" text-anchor="middle" fill="#666">dia 9</text><text x="530" y="250" text-anchor="middle" fill="#666">dia 13</text><text x="690" y="250" text-anchor="middle" fill="#666">dia 17</text><polyline fill="none" stroke="#257de0" stroke-width="2" points="50,187.68235294117648 90,178.04117647058823 130,174.4823529411765 170,154.8764705882353 210,160.18235294117648 250,145.81764705882352 290,120.45294117647057 330,99.94117647058823 370,108.15882352941176 410,90.36470588235292 450,73.67058823529413 490,72.76470588235293 530,51.670588235294105 570,52.964705882352916 610,47.33529411764707 650,42.74117647058824 690,36.59411764705885"/><text x="698" y="40.59411764705885" fill="#333">Teste 1</text><polyline fill="none" stroke="#f47230" stroke-width="2" points="50,205.60588235294117 90,203.14705882352942 130,201.91764705882352 170,193.18235294117648 210,191.04705882352943 250,190.78823529411764 290,186 330,186.97058823529412 370,194.60588235294117 410,193.31176470588235 450,188.58823529411765 490,187.2294117647059 530,190.78823529411764 570,186.06470588235294 610,184.1235294117647 650,191.8235294117647 690,186.97058823529412"/><text x="698" y="200.97058823529412" fill="#333">Teste 2</text><polyline fill="none" stroke="#00b894" stroke-width="2" points="50,206.4470588235294 90,206.96470588235294 130,199.2 170,198.16470588235293 210,193.11764705882354 250,190.4 290,182.24705882352941 330,183.28235294117647 370,194.1529411764706 410,193.11764705882354 450,191.8235294117647 490,191.04705882352943 530,152.93529411764706 570,190.7235294117647 610,174.3529411764706 650,158.37058823529412 690,179.14117647058822"/><text x="698" y="177.14117647058822" fill="#333">Teste 3</text></svg>
+        <p class="mute">No primeiro teste o tempo subia todo dia, junto com os dados. No segundo e no terceiro ficou estável, perto de 60 ms. A linha tracejada é 100 ms.</p>
+      </section>
+
+      <section class="card" id="corrigido">
+        <h2>Antes e depois das correções</h2>
+        <p class="mute" id="corrigidoNota"></p>
+        <div class="tab"><table id="tAntesDepois"></table></div>
+      </section>
+
+      <section class="card" id="segundo" hidden>
+        <h2>Segundo teste de 30 dias, com as correções</h2>
+        <p class="mute" id="segundoNota"></p>
+        <div class="tab"><table id="tSegundo"></table></div>
+      </section>
+
+      <section class="card">
+        <h2>Vídeos</h2>
+        <div class="videos">
+          <figure>
+            <video id="v1" controls preload="metadata" playsinline></video>
+            <figcaption id="c1"></figcaption>
+          </figure>
+          <figure>
+            <video id="v3" controls preload="metadata" playsinline></video>
+            <figcaption id="c3"></figcaption>
+          </figure>
+        </div>
+        <h3 class="sub">Cada etapa do dia filmado, antes e depois</h3>
+        <p class="mute" id="travouNota"></p>
+        <div class="tab"><table id="tTravou"></table></div>
+        <h3 class="sub">Os 30 dias do primeiro teste</h3>
+        <div class="videos">
+          <figure>
+            <video id="v2" controls preload="metadata" playsinline></video>
+            <figcaption id="c2"></figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Plano grátis do Supabase: quanto o sistema usa</h2>
+        <p class="mute" id="planoNota"></p>
+        <div class="tab"><table id="tPlano"></table></div>
+      </section>
+
+      <h2 class="secao" id="secaoTit">Os 30 dias do primeiro teste, antes das correções</h2>
+      <p class="mute secao-sub" id="secaoSub">
+        Os gráficos e as tabelas abaixo são do teste de 30 dias, com o sistema como estava antes das
+        correções. Os números de depois estão nas tabelas acima.
+      </p>
+
+      <section class="grade2">
+        <div class="card">
+          <h2>Tempo para gravar no banco</h2>
+          <p class="mute">95% dos cliques ficaram gravados abaixo deste tempo, por hora.</p>
+          <div class="graf" id="gGravar"></div>
+        </div>
+        <div class="card">
+          <h2>Projetos ao longo do teste</h2>
+          <p class="mute">Em aberto, concluídos e em atraso, por hora.</p>
+          <div class="graf" id="gProj"></div>
+        </div>
+        <div class="card">
+          <h2>Tempo para a tela aparecer</h2>
+          <p class="mute">95% das telas abriram abaixo deste tempo, por hora.</p>
+          <div class="graf" id="gTempo"></div>
+        </div>
+        <div class="card">
+          <h2>Tamanho dos dados no banco</h2>
+          <p class="mute">Tabelas do sistema, por hora de trabalho.</p>
+          <div class="graf" id="gEspaco"></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Velocidade de cada tela</h2>
+        <p class="mute">Todas as vezes que alguém abriu ou atualizou cada tela durante o teste.</p>
+        <div class="tab"><table id="tTelas"></table></div>
+      </section>
+
+      <section class="card" id="achados">
+        <h2>O que o teste encontrou</h2>
+        <div id="lAchados"></div>
+      </section>
+
+      <section class="grade2">
+        <div class="card">
+          <h2>Conferência dos dados no fim</h2>
+          <ul class="chk" id="lInteg"></ul>
+        </div>
+        <div class="card">
+          <h2>Avisos que o sistema mandou</h2>
+          <div class="tab"><table id="tAvisos"></table></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Dia a dia</h2>
+        <div class="tab"><table id="tDias"></table></div>
+      </section>
+
+      <section class="card como">
+        <h2>Como o teste foi feito</h2>
+        <div id="lComo"></div>
+      </section>
+    </main>
+    <div class="tip" id="tip" hidden></div>
+    <script src="teste-banco/dados.js"></script>
+    <script src="teste-banco/relatorio.js"></script>
+  </body>
+</html>
