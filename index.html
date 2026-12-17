@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGPA · Gestão de Projetos e Atividades</title>
+<meta name="claude:search" content="Demonstração do SGPA, sistema web de gestão de projetos e atividades dos setores Antenas, Estruturas, Agro e Powertech. Tela de entrar escura com a frase que troca de setor, painel de exemplo com os números de hoje, campos com nome que sobe e acesso rápido da demonstração, tudo em tons de cinza. Resumo dos projetos com % médio, setores, atrasos e próximas entregas. Busca rápida com Ctrl+K, tema claro e escuro. Projetos separados por setor, meus projetos, filtro por local SCA ou CIC, filas da usinagem e da ferramentaria, lista de material importada do Excel, stand by, cancelados, aprovação e concluídos. Projetos em atraso destacados em vermelho (faixa, fundo e selo), seta de voltar para a tela anterior do jeito que estava, gráficos do início que mostram os projetos de cada pedaço ao clicar, lembrete no sininho e por e-mail quando faltam 3 dias para a entrega, acesso que acaba ao fechar o sistema. Visual sóbrio, fonte IBM Plex, menu lateral grafite que recolhe.">
+<link rel="icon" href="data:,">
+<!-- aparência: um arquivo por parte do sistema, carregados nesta ordem -->
+<link rel="stylesheet" href="css/0-fontes.css">
+<link rel="stylesheet" href="css/1-cores-e-base.css">
+<link rel="stylesheet" href="css/2-tela-de-entrar.css">
+<link rel="stylesheet" href="css/3-estrutura.css">
+<link rel="stylesheet" href="css/4-componentes.css">
+<link rel="stylesheet" href="css/5-telas.css">
+<link rel="stylesheet" href="css/6-movimento-e-busca.css">
+<link rel="stylesheet" href="css/7-celular-e-tablet.css">
+</head>
+<body>
+<div id="root"><p style="padding:40px;text-align:center;color:#5f6873">Carregando…</p></div>
+<div id="modal" class="ov" hidden></div>
+<div id="cmd" class="cmdov" hidden></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<div id="tip" hidden></div>
+<input type="file" id="xfile" accept=".xlsx,.xlsm,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" hidden>
+<!-- código: um arquivo por parte do sistema, carregados nesta ordem (o último inicia tudo) -->
+<script src="js/01-utilidades.js"></script>
+<script src="js/02-dados-e-armazenamento.js"></script>
+<script src="js/03-regras.js"></script>
+<script src="js/04-planilha-xlsx.js"></script>
+<script src="js/05-lista-de-material.js"></script>
+<script src="js/06-estrutura-da-tela.js"></script>
+<script src="js/07-tela-de-entrar.js"></script>
+<script src="js/08-tela-inicio.js"></script>
+<script src="js/09-tela-projetos.js"></script>
+<script src="js/10-tela-do-projeto.js"></script>
+<script src="js/11-telas-aprovacoes-e-concluidos.js"></script>
+<script src="js/12-telas-administracao.js"></script>
+<script src="js/13-janelas.js"></script>
+<script src="js/14-filas-usinagem-ferramentaria.js"></script>
+<script src="js/15-busca-rapida.js"></script>
+<script src="js/16-eventos-e-inicializacao.js"></script>
+</body>
+</html>
