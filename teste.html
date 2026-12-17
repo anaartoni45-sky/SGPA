@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Relatório do teste de 15 dias e 4 horas · SGPA</title>
+    <link rel="stylesheet" href="css/0-fontes.css" />
+    <link rel="stylesheet" href="css/1-cores-e-base.css" />
+    <link rel="stylesheet" href="teste/relatorio.css" />
+  </head>
+  <body>
+    <main class="rel">
+      <a class="volta" href="index.html">← Voltar para o sistema</a>
+      <header class="topo">
+        <p class="selo">Teste de uso contínuo · simulação acelerada</p>
+        <h1>Como o sistema se comportou em 15 dias e 4 horas seguidos</h1>
+        <p class="lead" id="lead"></p>
+      </header>
+
+      <section class="tiles" id="tiles" aria-label="Resumo"></section>
+
+      <section class="card" id="filme" aria-label="Filme do teste">
+        <div class="fhd">
+          <div>
+            <h2>Filme do teste</h2>
+            <p class="mute">Arraste a barra ou aperte o play para ver hora a hora o que aconteceu no sistema.</p>
+          </div>
+          <div class="relogio"><b id="fData"></b><span id="fHora"></span><em id="fTipo"></em></div>
+        </div>
+        <div class="fctl">
+          <button class="play" id="play" type="button" aria-label="Tocar">▶</button>
+          <input type="range" id="barra" min="0" value="0" aria-label="Momento do teste" />
+          <div class="vel" role="group" aria-label="Velocidade">
+            <button type="button" data-v="1" class="on">1×</button><button type="button" data-v="4">4×</button
+            ><button type="button" data-v="12">12×</button>
+          </div>
+        </div>
+        <div class="fcorpo">
+          <figure class="quadro">
+            <img id="fImg" alt="Tela de início do sistema no dia mostrado" />
+            <figcaption id="fCap"></figcaption>
+          </figure>
+          <div class="lado">
+            <div class="nums" id="fNums"></div>
+            <h3>O que aconteceu nesta hora</h3>
+            <ol class="feed" id="fFeed"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="grade2">
+        <div class="card"><h2>Pessoas com o sistema aberto</h2><p class="mute">Abas abertas ao mesmo tempo, por hora.</p><div class="graf" id="gPessoas"></div></div>
+        <div class="card"><h2>Projetos ao longo do teste</h2><p class="mute">Em aberto, concluídos e em atraso, por hora.</p><div class="graf" id="gProj"></div></div>
+        <div class="card"><h2>Tempo para a tela aparecer</h2><p class="mute">95% das telas abriram abaixo deste tempo, por hora.</p><div class="graf" id="gTempo"></div></div>
+        <div class="card"><h2>Espaço usado no navegador</h2><p class="mute">Dados guardados pela demonstração, por hora.</p><div class="graf" id="gEspaco"></div></div>
+      </section>
+
+      <section class="card">
+        <h2>Velocidade de cada tela</h2>
+        <p class="mute">Todas as vezes que alguém abriu ou atualizou cada tela durante o teste.</p>
+        <div class="tab"><table id="tTelas"></table></div>
+      </section>
+
+      <section class="card" id="achados">
+        <h2>O que o teste encontrou</h2>
+        <div id="lAchados"></div>
+      </section>
+
+      <section class="grade2">
+        <div class="card"><h2>Conferência dos dados no fim</h2><ul class="chk" id="lInteg"></ul></div>
+        <div class="card"><h2>Avisos que o sistema mandou</h2><div class="tab"><table id="tAvisos"></table></div></div>
+      </section>
+
+      <section class="card">
+        <h2>Dia a dia</h2>
+        <div class="tab"><table id="tDias"></table></div>
+      </section>
+
+      <section class="card como">
+        <h2>Como o teste foi feito</h2>
+        <div id="lComo"></div>
+      </section>
+    </main>
+    <div class="tip" id="tip" hidden></div>
+    <script src="teste/dados.js"></script>
+    <script src="teste/relatorio.js"></script>
+  </body>
+</html>
